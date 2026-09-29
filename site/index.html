@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Are Near-Tied LLM Rankings Robust? | Family-DIF Benchmark Recomposition</title>
+  <meta name="description" content="Do sub-one-point LLM leaderboard gaps survive benchmark recomposition? An owner-disjoint family-DIF audit of five benchmarks with matched-random controls. Paper, code, and results.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#163d8d">
+  <link rel="canonical" href="https://qiaoyuan-zheng.com/near-tie-robustness/">
+  <link rel="sitemap" type="application/xml" href="sitemap.xml">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23163d8d'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-family='Georgia,serif' font-size='48' fill='white'%3EN%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="site-assets/site.css">
+  <link rel="alternate" type="application/x-bibtex" href="near-tie-robustness.bib" title="Paper citation">
+  <script src="site-assets/site.js" defer></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Near-Tie Robustness">
+  <meta property="og:title" content="Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?">
+  <meta property="og:description" content="Global rankings stay stable, but 30.9–47.1% of cross-family near ties reverse in four of five benchmarks—well beyond matched-random subtests.">
+  <meta property="og:url" content="https://qiaoyuan-zheng.com/near-tie-robustness/">
+  <meta property="og:image" content="https://qiaoyuan-zheng.com/near-tie-robustness/figures/overview.png">
+  <meta name="citation_title" content="Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?">
+  <meta name="citation_author" content="Zheng, Qiaoyuan">
+  <meta name="citation_author" content="Yang, Yiqu">
+  <meta name="citation_publication_date" content="2026/08/31">
+  <meta name="citation_arxiv_id" content="2609.00482">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2609.00482">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://qiaoyuan-zheng.com/near-tie-robustness/#website",
+        "url": "https://qiaoyuan-zheng.com/near-tie-robustness/",
+        "name": "Near-Tie Robustness",
+        "description": "The project page for “Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?”",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "ScholarlyArticle",
+        "@id": "https://qiaoyuan-zheng.com/near-tie-robustness/#paper",
+        "name": "Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?",
+        "url": "https://arxiv.org/abs/2609.00482",
+        "sameAs": "https://arxiv.org/abs/2609.00482",
+        "identifier": "arXiv:2609.00482",
+        "datePublished": "2026-08-31",
+        "author": [
+          {"@type": "Person", "name": "Qiaoyuan Zheng", "url": "https://qiaoyuan-zheng.com/"},
+          {"@type": "Person", "name": "Yiqu Yang"}
+        ],
+        "description": "An owner-disjoint audit of whether near-tied cross-family LLM rankings survive family-DIF-guided benchmark recomposition, using a family-label-free spectral MIRT approximation and blueprint-matched random subtests across five benchmarks."
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://qiaoyuan-zheng.com/near-tie-robustness/#code",
+        "name": "family-dif-benchmark-audit",
+        "codeRepository": "https://github.com/qiaoyuan667/near-tie-robustness",
+        "programmingLanguage": "Python",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": [
+          {"@type": "Person", "name": "Qiaoyuan Zheng"},
+          {"@type": "Person", "name": "Yiqu Yang"}
+        ],
+        "citation": {"@id": "https://qiaoyuan-zheng.com/near-tie-robustness/#paper"}
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navigation wrap" aria-label="Page contents">
+      <a class="wordmark" href="#top" aria-label="Near-Tie Robustness home"><span class="mark" aria-hidden="true">N</span> Near-Tie Robustness</a>
+      <div class="nav-links"><p class="nav-label">On this page</p><a href="#idea">The idea</a><a href="#results">Results</a><a href="#robustness">Robustness</a><a href="#interpretation">Interpretation</a><a href="#use">Use it</a><a href="#citation">BibTeX</a></div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="top" aria-labelledby="project-title">
+      <p class="eyebrow">Poster at NeurIPS 2026 TAE Workshop</p>
+      <h1 class="paper-title" id="project-title">Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?</h1>
+      <p class="publication-title">An owner-disjoint audit of near-tied leaderboard orderings<br class="desktop-break"> with residual family DIF and matched-random controls</p>
+      <p class="authors"><a href="https://qiaoyuan-zheng.com/">Qiaoyuan Zheng</a><span class="separator">·</span>Yiqu Yang</p>
+      <p class="affiliation">ETH Zurich</p>
+      <p class="contribution">TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</p>
+      <div class="resource-links" aria-label="Project resources">
+        <a class="button primary" href="https://arxiv.org/abs/2609.00482">Read the paper <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/qiaoyuan667/near-tie-robustness">Explore the code <span aria-hidden="true">↗</span></a>
+        <a class="button" href="https://github.com/qiaoyuan667/near-tie-robustness/tree/main/results">Browse the results <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="idea wrap" id="idea" aria-labelledby="idea-title">
+      <div class="section-heading"><p class="eyebrow">The idea</p><h2 id="idea-title">A sub-one-point gap<br><em>is not self-interpreting.</em></h2></div>
+      <figure class="paper-figure concept">
+        <a href="figures/overview.png" aria-label="Open the overview figure at full resolution"><img src="figures/overview.png" alt="Three panels. A: residual family DIF is estimated from the response matrix with a family-label-free spectral MIRT term held fixed; low-DIF items behave similarly across families, high-DIF items do not. B: the full benchmark is recomposed into a low-DIF subtest and a matched-random subtest of the same size, balanced by item group and easiness. C: under low-DIF scoring a near-tied pair of models from different families reverses order while another near tie is preserved." width="3727" height="1244" fetchpriority="high"></a>
+        <figcaption><span class="figure-label">Overview · The audit in three steps</span> Residual DIF estimation, blueprint-preserving recomposition, and ranking comparison against matched-random subtests. Model letters and scores in panel C are illustrative. <a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/assets/figures/overview.pdf">Original vector PDF ↗</a></figcaption>
+      </figure>
+      <div class="stat-line" aria-label="The audit at a glance"><div><strong>5</strong><span>benchmarks</span></div><div><strong>43,144</strong><span>items with item-level responses</span></div><div><strong>5</strong><span>model families</span></div><div><strong>1,000</strong><span>matched-random subtests per benchmark</span></div></div>
+      <div class="reading-width intro"><p>Leaderboards often separate language models by less than one percentage point. Such a gap only supports “model A is better than model B” if the ordering does not hinge on <em>which</em> items the benchmark happens to include. <strong>We test whether near-tied cross-family orderings survive when a benchmark is recomposed toward items whose difficulty does not depend on model family</strong>—beyond what an equally short random subtest would do.</p></div>
+      <ol class="steps idea-steps">
+        <li><span class="step-number" aria-hidden="true">A</span><div><h3>Estimate residual family DIF</h3><p>A family-label-free spectral approximation to multidimensional IRT absorbs the ability structure. The remaining item-by-family effects measure residual differential item functioning across Qwen, Llama, Gemma, Mistral/Mixtral, and Phi.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">B</span><div><h3>Recompose without leakage</h3><p>In owner-disjoint folds, one owner half selects low-DIF anchor items. Frozen weights score models in the other half and restore every item-group × easiness cell to its original mass.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">C</span><div><h3>Compare against matched random</h3><p>For cross-family pairs within one point, we count strict rank reversals and compare them with 1,000 subtests of the same length and composition that ignore DIF. The <em>excess</em> isolates targeted composition sensitivity.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="chapter wrap" id="results" aria-labelledby="results-title">
+      <div class="chapter-header"><span class="chapter-number" aria-hidden="true">01</span><div class="section-heading"><p class="eyebrow">The evidence</p><h2 id="results-title">Global rankings hold.<br><em>Near ties do not.</em></h2></div></div>
+      <div class="section-intro"><p>Full-benchmark and low-DIF rankings remain strongly correlated, and only 2.5–4.2% of all cross-family comparisons reverse. Among pairs initially within one percentage point, however, four of five benchmarks reverse far more often than matched-random subtests.</p><p class="source-note">All numbers on this page come from <a href="https://arxiv.org/abs/2609.00482">arXiv:2609.00482</a> and are reproducible from the frozen tables in the repository. This is not a live leaderboard.</p></div>
+      <div class="finding-grid">
+        <div class="finding"><p class="eyebrow">Near-tie reversals</p><p class="large-number">30.9–47.1<span>%</span></p><p>of cross-family pairs within one point reverse order under low-DIF scoring in MMLU-Pro, BBH, MMLU, and HellaSwag.</p></div>
+        <div class="finding"><p class="eyebrow">Beyond matched random</p><p class="large-number">+16.9–28.6<span> pp</span></p><p>excess over the median of 1,000 matched-random subtests (all one-sided p = .001). WinoGrande shows no reliable excess (−0.9 points, p = .689).</p></div>
+      </div>
+      <div class="results-table">
+        <table>
+          <caption>Primary near-tie results with 50% residual low-DIF anchors. K: selected spectral-MIRT dimensions in the two folds. τ<sub>b</sub>: mean fold-specific Kendall correlation between full-benchmark and low-DIF rankings. Close pairs: different-owner, different-family pairs within one percentage point.</caption>
+          <thead><tr><th scope="col">Benchmark</th><th scope="col">K</th><th scope="col">Kendall τ<sub>b</sub></th><th scope="col">Close pairs</th><th scope="col">Low-DIF reversals</th><th scope="col">Matched random</th><th scope="col">Excess (pp)</th><th scope="col">p</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">MMLU-Pro</th><td>64/32</td><td>.924</td><td>308</td><td>47.1%</td><td>18.5%</td><td class="excess">+28.6</td><td>.001</td></tr>
+            <tr><th scope="row">BBH</th><td>128/128</td><td>.915</td><td>2,226</td><td>42.1%</td><td>25.2%</td><td class="excess">+16.9</td><td>.001</td></tr>
+            <tr><th scope="row">MMLU</th><td>128/128</td><td>.930</td><td>3,235</td><td>40.7%</td><td>16.3%</td><td class="excess">+24.4</td><td>.001</td></tr>
+            <tr><th scope="row">HellaSwag</th><td>16/64</td><td>.948</td><td>4,533</td><td>30.9%</td><td>11.4%</td><td class="excess">+19.5</td><td>.001</td></tr>
+            <tr class="null"><th scope="row">WinoGrande</th><td>8/8</td><td>.900</td><td>5,574</td><td>33.8%</td><td>34.7%</td><td>−0.9</td><td>.689</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="paper-figure">
+        <a href="figures/gap-excess.png" aria-label="Open the score-gap sensitivity figure at full resolution"><img src="figures/gap-excess.png" alt="Excess near-tie reversals across maximum full-score gaps from 0.25 to 5 percentage points. MMLU-Pro, BBH, MMLU, and HellaSwag stay well above zero; WinoGrande stays near zero." width="1750" height="1063" loading="lazy" decoding="async"></a>
+        <figcaption><span class="figure-label">Figure 1 · Excess persists across wider score bands</span> At a five-point gap, the four primary-positive benchmarks still exceed matched-random controls by 5.2–19.1 points; WinoGrande shows no significant excess at any threshold. Thresholds other than the pre-specified one point are descriptive. <a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/figures/gap_excess_verified.pdf">Original vector PDF ↗</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="chapter chapter-tinted" id="robustness" aria-labelledby="robustness-title"><div class="wrap">
+      <div class="chapter-header"><span class="chapter-number" aria-hidden="true">02</span><div class="section-heading"><p class="eyebrow">Robustness</p><h2 id="robustness-title">It is not about who is in the pool.<br><em>No family always wins.</em></h2></div></div>
+      <div class="section-intro"><p>We re-ran the full audit under nine population perturbations: owner caps of 1 and 3, score-blind checkpoint selection, a conservative lineage filter, and leaving out each family in turn. Each variant refits the response directions, residual DIF, anchors, and matched controls.</p></div>
+      <figure class="paper-figure">
+        <a href="figures/population-robustness.png" aria-label="Open the population robustness figure at full resolution"><img src="figures/population-robustness.png" alt="Excess reversal for each benchmark under the baseline and nine population specifications. MMLU-Pro, BBH, MMLU, and HellaSwag remain positive and significant in every specification; WinoGrande is significant only when Mistral/Mixtral is omitted." width="1750" height="888" loading="lazy" decoding="async"></a>
+        <figcaption><span class="figure-label">Figure 2 · Population robustness</span> Diamonds mark the primary specification; filled markers denote one-sided matched-random p ≤ .05. <a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/figures/population_robustness_verified.pdf">Original vector PDF ↗</a></figcaption>
+      </figure>
+      <p class="key-observation"><strong>The effect is consistent; the winner is not.</strong> MMLU-Pro, BBH, MMLU, and HellaSwag show positive excess with p ≤ .05 in every specification. Yet every family changes the direction of its mean score shift at least once across benchmarks, so the shifts should not be read as intrinsic family rankings.</p>
+    </div></section>
+
+    <section class="chapter wrap" id="interpretation" aria-labelledby="interpretation-title">
+      <div class="chapter-header"><span class="chapter-number" aria-hidden="true">03</span><div class="section-heading"><p class="eyebrow">Interpretation</p><h2 id="interpretation-title">The signatures replicate.<br><em>A simple story does not.</em></h2></div></div>
+      <div class="finding-grid">
+        <div class="finding"><p class="eyebrow">Owner-disjoint replication</p><p class="large-number">31.5–38.5<span>%</span></p><p>top-20% high-DIF overlap across disjoint owner halves, against a 20% independence baseline; median family-wise ρ = .308–.589 (all permutation p = .002).</p></div>
+        <div class="finding"><p class="eyebrow">Blinded content audit</p><p class="large-number">0<span> of 10 axes</span></p><p>meet the pre-specified dual-annotator confirmatory criteria in 250 matched high-DIF/control pairs, despite good agreement (κ = .715).</p></div>
+      </div>
+      <figure class="paper-figure">
+        <a href="figures/content-audit.png" aria-label="Open the content audit figure at full resolution"><img src="figures/content-audit.png" alt="Paired prevalence differences between stable high-DIF items and matched controls on ten binary content axes for two blinded annotators. No axis exceeds the eight-point gate for both annotators." width="1750" height="1213" loading="lazy" decoding="async"></a>
+        <figcaption><span class="figure-label">Figure 3 · Blinded content audit (appendix)</span> The largest effect, annotator A’s −9.6-point spatial/temporal difference (q = .106), is neither significant after correction nor replicated by annotator B. <a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/figures/content_audit_verified.pdf">Original vector PDF ↗</a></figcaption>
+      </figure>
+      <p class="source-note">Residual DIF is a diagnostic conditional on a linear, family-blind response model. It does not establish unfairness, contamination, or a causal family mechanism, and the low-DIF score is not proposed as a more correct replacement score.</p>
+    </section>
+
+    <section class="chapter chapter-tinted" id="use" aria-labelledby="use-title"><div class="wrap">
+      <div class="chapter-header"><span class="chapter-number" aria-hidden="true">04</span><div class="section-heading"><p class="eyebrow">Use it</p><h2 id="use-title">Verify the paper.<br><em>Audit your own benchmark.</em></h2></div></div>
+      <div class="section-intro"><p>The repository contains the implementation, frozen protocols, aggregate results, and tests. Raw benchmark text and response matrices are not redistributed; version-pinned preparation tools rebuild them from the public upstream releases.</p></div>
+      <ol class="steps">
+        <li><span class="step-number" aria-hidden="true">1</span><div><h3>Verify offline</h3><p>Run the tests and release audit against the frozen results. No data download or model calls are needed.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">2</span><div><h3>Audit your benchmark</h3><p>Provide a binary item-by-model response matrix with model families, owners, and item groups; the CLI reports near-tie reversals and their matched-random excess.</p></div></li>
+        <li><span class="step-number" aria-hidden="true">3</span><div><h3>Recompute the paper</h3><p>Download and checksum the RouterEval and MMLU-Pro inputs, then rerun every stage with the staged reproduction command.</p></div></li>
+      </ol>
+      <div class="code-panel"><div class="code-panel-header"><span>Install and verify (Python 3.12)</span><button type="button" class="copy-button" data-copy="verify-command" hidden>Copy</button></div><pre><code id="verify-command">git clone https://github.com/qiaoyuan667/near-tie-robustness.git
+cd near-tie-robustness
+python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
+python -m pip install -r requirements-pinned.txt
+python -m pip install -e . --no-deps
+make verify</code></pre></div>
+      <div class="code-panel"><div class="code-panel-header"><span>Audit your own benchmark</span><button type="button" class="copy-button" data-copy="audit-command" hidden>Copy</button></div><pre><code id="audit-command">family-dif-audit your-benchmark.npz --output your-benchmark-audit</code></pre></div>
+      <div class="section-actions"><a class="button primary" href="https://github.com/qiaoyuan667/near-tie-robustness#quick-start-verify-the-released-results">Follow the quick start <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/docs/MAINTAINER_GUIDE.md">Maintainer guide <span aria-hidden="true">↗</span></a><a class="button" href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/docs/REPRODUCE.md">Reproduction guide <span aria-hidden="true">↗</span></a></div>
+      <p class="source-note">A nonsignificant result does not certify that a benchmark’s rankings are robust in general. Keep the pinned numerical environment: exact-tie counts are sensitive to floating-point library changes.</p>
+    </div></section>
+
+    <section class="chapter citation-section wrap" id="citation" aria-labelledby="citation-title">
+      <div class="chapter-header"><span class="chapter-number" aria-hidden="true">05</span><div class="section-heading"><p class="eyebrow">Build on this work</p><h2 id="citation-title">Cite the paper.</h2></div></div>
+      <p>If this audit or its code supports your research, please cite:</p>
+      <div class="code-panel"><div class="code-panel-header"><span>BibTeX</span><div><a href="near-tie-robustness.bib" download>Download .bib</a><button type="button" class="copy-button" data-copy="bibtex" hidden>Copy</button></div></div><pre><code id="bibtex">@article{zheng2026near,
+  title={Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?},
+  author={Zheng, Qiaoyuan and Yang, Yiqu},
+  journal={arXiv preprint arXiv:2609.00482},
+  year={2026}
+}</code></pre></div>
+      <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+      <div class="scope-note"><h3>Scope and reuse</h3><p>Family labels are observational and inferred from model identifiers. The five benchmarks are static, mostly closed-form, and drawn from one response collection; MMLU and MMLU-Pro share lineage. The one-point band is operational, and DIF does not imply unfairness.</p><p>Code, documentation, figures, and released result files: <a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/LICENSE">MIT</a>, to the extent the authors hold rights in them. Third-party benchmark data keep their upstream licenses. All plots on this page come from the paper’s released figures.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><div><a class="wordmark" href="#top">Near-Tie Robustness</a><p>Qiaoyuan Zheng · Yiqu Yang</p></div><div class="footer-links"><a href="https://arxiv.org/abs/2609.00482">Paper</a><a href="https://github.com/qiaoyuan667/near-tie-robustness">GitHub</a><a href="https://github.com/qiaoyuan667/near-tie-robustness/blob/main/README_zh.md" lang="zh-CN">中文说明</a><a href="https://qiaoyuan-zheng.com/">Qiaoyuan Zheng</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>

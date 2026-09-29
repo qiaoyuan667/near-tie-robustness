@@ -1,6 +1,7 @@
-.PHONY: install test figures audit verify
+.PHONY: install test figures audit verify site
 
 PYTHON ?= python3
+SITE_DIR ?= outputs/site
 
 install:
 	$(PYTHON) -m pip install -r requirements-pinned.txt
@@ -16,3 +17,9 @@ audit:
 	PYTHONDONTWRITEBYTECODE=1 $(PYTHON) tools/audit_release.py
 
 verify: test audit
+
+# Static project page: site/ plus the README figures, published by .github/workflows/pages.yml.
+site:
+	mkdir -p $(SITE_DIR)/figures
+	cp -R site/. $(SITE_DIR)/
+	cp assets/figures/*.png $(SITE_DIR)/figures/

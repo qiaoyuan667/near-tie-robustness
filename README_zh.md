@@ -3,7 +3,8 @@
 <h1>Are Near-Tied LLM Rankings Robust to<br>Family-DIF-Guided Benchmark Recomposition?</h1>
 <h3>基于残差家族 DIF 与匹配随机对照的、按所有者分离的近平局排名审计</h3>
 
-<p><strong>NeurIPS 2026 Workshop · TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</strong></p>
+<p><strong>Poster at NeurIPS 2026 TAE Workshop</strong><br>
+<sub>TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</sub></p>
 
 <p>
 <a href="https://github.com/qiaoyuan667">Qiaoyuan Zheng</a> · Yiqu Yang<br>
@@ -12,6 +13,7 @@ ETH Zurich
 
 <p>
 <a href="https://arxiv.org/abs/2609.00482"><img src="https://img.shields.io/badge/arXiv-2609.00482-b31b1b?style=flat-square" alt="在 arXiv 阅读论文"></a>
+<a href="https://qiaoyuan-zheng.com/near-tie-robustness/"><img src="https://img.shields.io/badge/%E9%A1%B9%E7%9B%AE%E4%B8%BB%E9%A1%B5-Website-163d8d?style=flat-square" alt="访问项目主页"></a>
 <a href="#快速开始验证已发布结果"><img src="https://img.shields.io/badge/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B-%E9%AA%8C%E8%AF%81-087f8c?style=flat-square" alt="验证已发布结果"></a>
 <a href="#审计你自己的基准"><img src="https://img.shields.io/badge/%E5%AE%A1%E8%AE%A1-%E4%BD%A0%E7%9A%84%E5%9F%BA%E5%87%86-f08c00?style=flat-square" alt="审计你自己的基准"></a>
 <a href="https://github.com/qiaoyuan667/near-tie-robustness/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/qiaoyuan667/near-tie-robustness/verify.yml?branch=main&style=flat-square&label=verify" alt="产物验证状态"></a>
@@ -31,9 +33,9 @@ ETH Zurich
 | :---: | :---: | :---: | :---: |
 | **5** | **43,144** | **5** | **每个基准 1,000 次** |
 
-**[论文](https://arxiv.org/abs/2609.00482) · [主要结果](#主要结果) · [快速开始](#快速开始验证已发布结果) · [审计你的基准](#审计你自己的基准) · [复现论文](docs/REPRODUCE.md) · [论文与产物对照](docs/PAPER_ARTIFACT_MAP.md) · [引用](#引用)**
+**[项目主页](https://qiaoyuan-zheng.com/near-tie-robustness/) · [论文](https://arxiv.org/abs/2609.00482) · [主要结果](#主要结果) · [快速开始](#快速开始验证已发布结果) · [审计你的基准](#审计你自己的基准) · [复现论文](docs/REPRODUCE.md) · [论文与产物对照](docs/PAPER_ARTIFACT_MAP.md) · [引用](#引用)**
 
-> **动态 · 2026 年 9 月：** 论文已被 NeurIPS 2026 TAE (Trust-AI-Eval) Workshop 接收。
+> **动态 · 2026 年 9 月：** 论文已被 NeurIPS 2026 TAE (Trust-AI-Eval) Workshop 接收为 Poster。
 > 代码、冻结的参考结果和可复现性记录已以作者署名公开。
 
 ## 核心思路
@@ -170,6 +172,7 @@ family-dif-content-replay replay \
 | 审计我维护的基准 | [维护者指南](docs/MAINTAINER_GUIDE.md) |
 | 查看盲法内容审计及标注细则 | [内容审计指南](docs/CONTENT_AUDIT.md) |
 | 重新生成或复用图表 | [图表来源说明](docs/FIGURES.md) |
+| 预览或更新项目主页 | [主页维护说明](docs/WEBSITE.md) |
 | 了解实际重跑和验证过哪些内容 | [验证记录](provenance/REPRODUCIBILITY_CHECK.md) |
 | 报告问题或分享复现发现 | [GitHub issues](https://github.com/qiaoyuan667/near-tie-robustness/issues) |
 

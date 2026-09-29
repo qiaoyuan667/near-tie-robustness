@@ -3,7 +3,8 @@
 <h1>Are Near-Tied LLM Rankings Robust to<br>Family-DIF-Guided Benchmark Recomposition?</h1>
 <h3>An owner-disjoint audit of near-tied leaderboard orderings with residual family DIF and matched-random controls</h3>
 
-<p><strong>NeurIPS 2026 Workshop · TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</strong></p>
+<p><strong>Poster at NeurIPS 2026 TAE Workshop</strong><br>
+<sub>TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</sub></p>
 
 <p>
 <a href="https://github.com/qiaoyuan667">Qiaoyuan Zheng</a> · Yiqu Yang<br>
@@ -12,6 +13,7 @@ ETH Zurich
 
 <p>
 <a href="https://arxiv.org/abs/2609.00482"><img src="https://img.shields.io/badge/arXiv-2609.00482-b31b1b?style=flat-square" alt="Read the paper on arXiv"></a>
+<a href="https://qiaoyuan-zheng.com/near-tie-robustness/"><img src="https://img.shields.io/badge/Project-Website-163d8d?style=flat-square" alt="Visit the project website"></a>
 <a href="#quick-start-verify-the-released-results"><img src="https://img.shields.io/badge/Quick_Start-Verify-087f8c?style=flat-square" alt="Verify the released results"></a>
 <a href="#audit-your-own-benchmark"><img src="https://img.shields.io/badge/Audit-Your_Benchmark-f08c00?style=flat-square" alt="Audit your own benchmark"></a>
 <a href="https://github.com/qiaoyuan667/near-tie-robustness/actions/workflows/verify.yml"><img src="https://img.shields.io/github/actions/workflow/status/qiaoyuan667/near-tie-robustness/verify.yml?branch=main&style=flat-square&label=verify" alt="Artifact verification status"></a>
@@ -35,10 +37,10 @@ beyond what an equally short random subtest would do?
 | :---: | :---: | :---: | :---: |
 | **5** | **43,144** | **5** | **1,000 per benchmark** |
 
-**[Paper](https://arxiv.org/abs/2609.00482) · [Key results](#key-results) · [Quick start](#quick-start-verify-the-released-results) · [Audit your benchmark](#audit-your-own-benchmark) · [Reproduce the paper](docs/REPRODUCE.md) · [Paper-to-artifact map](docs/PAPER_ARTIFACT_MAP.md) · [Citation](#citation)**
+**[Project website](https://qiaoyuan-zheng.com/near-tie-robustness/) · [Paper](https://arxiv.org/abs/2609.00482) · [Key results](#key-results) · [Quick start](#quick-start-verify-the-released-results) · [Audit your benchmark](#audit-your-own-benchmark) · [Reproduce the paper](docs/REPRODUCE.md) · [Paper-to-artifact map](docs/PAPER_ARTIFACT_MAP.md) · [Citation](#citation)**
 
-> **News · September 2026:** The paper was accepted at the NeurIPS 2026 TAE
-> (Trust-AI-Eval) Workshop. The code, frozen reference results, and
+> **News · September 2026:** The paper was accepted as a poster at the NeurIPS
+> 2026 TAE (Trust-AI-Eval) Workshop. The code, frozen reference results, and
 > reproducibility records are public under the authors' names.
 
 ## The idea at a glance
@@ -230,6 +232,7 @@ family-dif-content-replay replay \
 | Audit a benchmark I maintain | [Maintainer guide](docs/MAINTAINER_GUIDE.md) |
 | Inspect the blinded content audit and rubric | [Content-audit guide](docs/CONTENT_AUDIT.md) |
 | Regenerate or reuse the figures | [Figure provenance](docs/FIGURES.md) |
+| Preview or update the project website | [Website guide](docs/WEBSITE.md) |
 | See what was actually re-run and verified | [Verification record](provenance/REPRODUCIBILITY_CHECK.md) |
 | Report an issue or a reproducibility finding | [GitHub issues](https://github.com/qiaoyuan667/near-tie-robustness/issues) |
 
@@ -240,6 +243,7 @@ family-dif-content-replay replay \
 configs/       frozen settings, upstream checksums, annotation rubric and schema
 docs/          reproduction, data, diagnostics, content, maintainer, and figure guides
 examples/      synthetic maintainer-interface example
+site/          project website source (published with GitHub Pages)
 figures/       paper figures (vector PDFs) and numerical verification
 assets/        README figures: overview (PDF and PNG) and PNG renderings of the results
 results/       frozen reference tables and anonymous numeric content labels

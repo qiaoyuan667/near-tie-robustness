@@ -24,7 +24,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/qiaoyuan667/near-tie-robustness"
+Homepage = "https://qiaoyuan-zheng.com/near-tie-robustness/"
+Repository = "https://github.com/qiaoyuan667/near-tie-robustness"
 Paper = "https://arxiv.org/abs/2609.00482"
 Issues = "https://github.com/qiaoyuan667/near-tie-robustness/issues"
 
