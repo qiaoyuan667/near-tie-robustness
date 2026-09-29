@@ -38,9 +38,9 @@ ETH Zurich
 
 ## 核心思路
 
-[![示意图：基准题目的残差家族 DIF 各不相同；低 DIF 子测验与匹配随机子测验具有相同的题目组与难易度构成；在低 DIF 计分下，近平局模型的顺序可能发生变化。](figures/overview.png)](figures/overview.pdf)
+[![三栏示意图。A：在固定不使用家族标签的谱方法 MIRT 项的条件下，从作答矩阵估计残差家族 DIF。B：把完整基准重组为规模相同、按题目组和难易度平衡的低 DIF 子测验与匹配随机子测验。C：在低 DIF 计分下，近平局的跨家族模型对可能发生反转，其他模型对则保持不变。](assets/figures/overview.png)](assets/figures/overview.pdf)
 
-*示意图。模型字母和分数仅作说明，并非实验结果。[矢量 PDF](figures/overview.pdf) · [生成方式](docs/FIGURES.md#overview-schematic)（英文）。*
+*审计流程概览。C 栏中的模型字母和分数仅作说明，并非实验结果。[矢量 PDF](assets/figures/overview.pdf)。*
 
 1. **估计残差家族 DIF。** 用一个不使用家族标签的谱方法近似多维项目反应理论（MIRT），吸收多维能力结构。剩余的“题目 × 家族”效应度量了 Qwen、Llama、Gemma、Mistral/Mixtral 和 Phi 之间的残差差异项目功能（DIF）。
 2. **无泄漏地重组基准。** 在按所有者（owner）分离的折中，一半所有者用于挑选低 DIF 锚题，冻结后的权重再用于给另一半的模型计分。权重使每个“题目组 × 难易度”单元恢复原有的总权重，因此基准的蓝图保持不变。

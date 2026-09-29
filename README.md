@@ -43,10 +43,10 @@ beyond what an equally short random subtest would do?
 
 ## The idea at a glance
 
-[![Illustrative overview: benchmark items vary in residual family DIF; low-DIF and matched-random subtests share item-group and easiness composition; near-tied models can change order under low-DIF scoring.](figures/overview.png)](figures/overview.pdf)
+[![Overview in three panels. A: residual family DIF is estimated from the response matrix with a family-label-free spectral MIRT term held fixed. B: the full benchmark is recomposed into a low-DIF subtest and a matched-random subtest of the same size, balanced by item group and easiness. C: near-tied cross-family pairs can reverse under low-DIF scoring, while other pairs are preserved.](assets/figures/overview.png)](assets/figures/overview.pdf)
 
-*Illustrative overview. Model letters and scores are not results.
-[Vector PDF](figures/overview.pdf) · [How it is generated](docs/FIGURES.md#overview-schematic).*
+*Overview of the audit. Model letters and scores in panel C are illustrative,
+not results. [Vector PDF](assets/figures/overview.pdf).*
 
 1. **Estimate residual family DIF.** A family-label-free spectral approximation
    to multidimensional item-response theory (MIRT) absorbs the multidimensional
@@ -241,7 +241,7 @@ configs/       frozen settings, upstream checksums, annotation rubric and schema
 docs/          reproduction, data, diagnostics, content, maintainer, and figure guides
 examples/      synthetic maintainer-interface example
 figures/       paper figures (vector PDFs) and numerical verification
-assets/        PNG renderings of the paper figures for this README
+assets/        README figures: overview (PDF and PNG) and PNG renderings of the results
 results/       frozen reference tables and anonymous numeric content labels
   primary/                 five benchmarks, K selection, bootstrap and random controls
   gap_sensitivity/         cumulative score-gap analyses
