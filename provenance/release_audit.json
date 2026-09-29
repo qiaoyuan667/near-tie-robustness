@@ -1,0 +1,16 @@
+{
+  "archive_checked": false,
+  "excluded_from_own_checksum": [
+    "provenance/public_files.sha256",
+    "provenance/release_audit.json"
+  ],
+  "files": 286,
+  "git_identity_checked": false,
+  "issues": [],
+  "local_git_identity_checked": false,
+  "mode": "refresh",
+  "pdf_metadata_check": "enabled",
+  "private_exclusions_supplied": 0,
+  "python_files_parsed": 61,
+  "status": "pass"
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this code or the released results, please cite the paper listed in README.md."
+title: "Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?"
+type: software
+authors:
+  - family-names: Zheng
+    given-names: Qiaoyuan
+    affiliation: ETH Zurich
+  - family-names: Yang
+    given-names: Yiqu
+    affiliation: ETH Zurich
+repository-code: "https://github.com/qiaoyuan667/near-tie-robustness"
+url: "https://github.com/qiaoyuan667/near-tie-robustness"
+license: MIT
+version: 1.0.0
+preferred-citation:
+  type: article
+  title: "Are Near-Tied LLM Rankings Robust to Family-DIF-Guided Benchmark Recomposition?"
+  authors:
+    - family-names: Zheng
+      given-names: Qiaoyuan
+    - family-names: Yang
+      given-names: Yiqu
+  journal: "arXiv preprint arXiv:2609.00482"
+  year: 2026
+  url: "https://arxiv.org/abs/2609.00482"

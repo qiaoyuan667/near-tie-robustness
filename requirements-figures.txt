@@ -1,0 +1,3 @@
+# Optional schematic renderer. The empirical figures use reportlab in the main pin.
+-c requirements-pinned.txt
+matplotlib==3.11.2

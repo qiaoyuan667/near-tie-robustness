@@ -1,0 +1,32 @@
+name: verify-artifact
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-audit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install as a reader using the documented in-repository environment
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-pinned.txt
+          .venv/bin/python -m pip install -e . --no-deps
+          echo "$GITHUB_WORKSPACE/.venv/bin" >> "$GITHUB_PATH"
+      - run: make verify
+      - run: python tools/smoke_check.py --output-dir "$RUNNER_TEMP/command-check"
+      - name: Check plotting does not change numerical pins
+        run: |
+          python -m pip install -r requirements-figures.txt
+          python -m pip check
+          PYTHONDONTWRITEBYTECODE=1 python tools/generate_overview.py --output-dir "$RUNNER_TEMP/overview"
+      - run: git diff --exit-code
