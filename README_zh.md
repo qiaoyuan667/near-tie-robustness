@@ -3,8 +3,8 @@
 <h1>Are Near-Tied LLM Rankings Robust to<br>Family-DIF-Guided Benchmark Recomposition?</h1>
 <h3>基于残差家族 DIF 与匹配随机对照的、按所有者分离的近平局排名审计</h3>
 
-<p><strong>Poster at NeurIPS 2026 TAE Workshop</strong><br>
-<sub>TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</sub></p>
+<p><strong>ICLR 2027</strong><br>
+<sub>国际学习表征会议（International Conference on Learning Representations）</sub></p>
 
 <p>
 <a href="https://github.com/qiaoyuan667">Qiaoyuan Zheng</a> · Yiqu Yang<br>
@@ -35,8 +35,8 @@ ETH Zurich
 
 **[项目主页](https://qiaoyuan-zheng.com/near-tie-robustness/) · [论文](https://arxiv.org/abs/2609.00482) · [主要结果](#主要结果) · [快速开始](#快速开始验证已发布结果) · [审计你的基准](#审计你自己的基准) · [复现论文](docs/REPRODUCE.md) · [论文与产物对照](docs/PAPER_ARTIFACT_MAP.md) · [引用](#引用)**
 
-> **动态 · 2026 年 9 月：** 论文已被 NeurIPS 2026 TAE (Trust-AI-Eval) Workshop 接收为 Poster。
-> 代码、冻结的参考结果和可复现性记录已以作者署名公开。
+> **动态** 论文已被 ICLR 2027 录用。
+> 我们已公开代码、冻结的参考结果和复现记录。
 
 ## 核心思路
 

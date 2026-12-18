@@ -3,8 +3,8 @@
 <h1>Are Near-Tied LLM Rankings Robust to<br>Family-DIF-Guided Benchmark Recomposition?</h1>
 <h3>An owner-disjoint audit of near-tied leaderboard orderings with residual family DIF and matched-random controls</h3>
 
-<p><strong>Poster at NeurIPS 2026 TAE Workshop</strong><br>
-<sub>TAE (Trust-AI-Eval): Can We Trust AI Evaluation?</sub></p>
+<p><strong>ICLR 2027</strong><br>
+<sub>International Conference on Learning Representations</sub></p>
 
 <p>
 <a href="https://github.com/qiaoyuan667">Qiaoyuan Zheng</a> · Yiqu Yang<br>
@@ -39,9 +39,8 @@ beyond what an equally short random subtest would do?
 
 **[Project website](https://qiaoyuan-zheng.com/near-tie-robustness/) · [Paper](https://arxiv.org/abs/2609.00482) · [Key results](#key-results) · [Quick start](#quick-start-verify-the-released-results) · [Audit your benchmark](#audit-your-own-benchmark) · [Reproduce the paper](docs/REPRODUCE.md) · [Paper-to-artifact map](docs/PAPER_ARTIFACT_MAP.md) · [Citation](#citation)**
 
-> **News · September 2026:** The paper was accepted as a poster at the NeurIPS
-> 2026 TAE (Trust-AI-Eval) Workshop. The code, frozen reference results, and
-> reproducibility records are public under the authors' names.
+> **News** Our paper has been accepted at ICLR 2027.
+> The code, frozen reference results, and reproducibility records are public under the authors' names.
 
 ## The idea at a glance
 
